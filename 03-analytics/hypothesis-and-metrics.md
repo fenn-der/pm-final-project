@@ -1,11 +1,11 @@
 # Hypothesis & Success Metrics (Module 3)
 
 ## Pre-work · Hypothesis check
-- **Role , who you are solving for (from M2):** A dispatcher at a regional delivery fleet who coordinates drivers' routes in real time across a shift.
-- **Goal , what this user is ultimately trying to achieve:** To redirect drivers the moment plans change and trust that the dashboard shows the true status of every stop.
+- **Role, who you are solving for (from M2):** A dispatcher at a regional delivery fleet who coordinates drivers' routes in real time across a shift.
+- **Goal, what this user is ultimately trying to achieve:** To redirect drivers the moment plans change and trust that the dashboard shows the true status of every stop.
 - **Friction / moment of misery , the specific pain blocking their goal:** They reassign a route, and the driver doesn't see the change for 10 to 15 minutes because there's no push notification. By then the driver has already driven the wrong way (UXR-02, BUG-2044). On the night shift, the dashboard shows stops as "in progress" up to an hour after they were delivered (UXR-09, BUG-2072). The board can't be trusted, so one fleet now runs its real coordination through a WhatsApp group.
-- **Current workaround , the external tool or manual process they rely on (M2):** A WhatsApp group used as "the real system" for route changes (UXR-02). Dispatchers post each reassignment there as well as in RouteLogic, take delivery confirmations from drivers by text (UXR-01), handle app crashes by phone (UXR-03), and reconcile the chat against the dashboard, treating WhatsApp as the truth where they disagree.
-- **Problem Hook , your one-sentence framing of the business crisis (M1):** Coordinators are using RouteLogic less and less because it slows their most time-sensitive work, and our largest enterprise account is already trialing a leaner competitor because of it.
+- **Current workaround, the external tool or manual process they rely on (M2):** A WhatsApp group used as "the real system" for route changes (UXR-02). Dispatchers post each reassignment there as well as in RouteLogic, take delivery confirmations from drivers by text (UXR-01), handle app crashes by phone (UXR-03), and reconcile the chat against the dashboard, treating WhatsApp as the truth where they disagree.
+- **Problem Hook, your one-sentence framing of the business crisis (M1):** Coordinators are using RouteLogic less and less because it slows their most time-sensitive work, and our largest enterprise account is already trialing a leaner competitor because of it.
 - **Value Proposition , the outcome your initiative promised to deliver (M1):** For the coordinators who run daily fleet operations, RouteLogic Velocity will strip the product back so they can handle a short-notice change, like reworking a route, faster inside our tool than in a spreadsheet. Enterprise features stay available but out of their way, and because the work happens in our system again, the reporting our customers' C-suite relies on stays complete.
 
 ## Read your data snapshots
@@ -22,6 +22,10 @@ The 18% filing rate also matters for my problem hook: if most coordinators never
 This also means my M2 moment of misery needs revisiting. I placed the friction on the Live Dispatch Board (reassignment lag and stale status), but coordinators rate core dispatch 4.1, the strongest cell for their role. They are satisfied with the core and struggling with the administrative work around it, which is what Velocity should target. Reporting (1.3) scores even lower, but only 8% of coordinators use the Financial Reporting Suite, so I read that score with caution.
 
 The NPS trend supports the urgency of my Problem Hook. Coordinator NPS has fallen 30 points in two years, from +18 to −12. Time lost to manual workarounds has gone from about 9 to 31 minutes a day, and 4 of 5 churned accounts now cite complexity, against 1 of 8 two years ago.
+
+## How my hypothesis evolved
+
+My Module 1 hook framed the problem as coordinators leaving RouteLogic because short-notice changes take too many steps. In Module 2, the research led me to a dispatcher whose real pain was route changes reaching drivers 10 to 15 minutes late (UXR-02, BUG-2044). The Module 3 data changed that picture. Coordinators rate core dispatch 4.1 out of 5, so the dispatch board is not where they struggle. They struggle with the admin around it: compliance logging takes 14.6 minutes against a 3-minute benchmark, only 48% complete it, and they rate it 2.2. My hypothesis now targets compliance logging. The reassignment lag is still a real reliability problem for some fleets, but it is not the headline for Velocity. No interview explains why compliance takes so long, so that is the first thing my experimentation plan needs to test.
 
 ## Step 3 · Craft your hypothesis
 - **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** No interview names compliance logging. The closest is the ops manager's description of the frontline: "My frontline people use maybe 5% of it and can't find that 5%" (UXR-04), backed by "Every update adds a button. Nothing gets removed" (UXR-11) and all seven focus-group drivers saying speed of core actions matters more than any new feature (UXR-12).
