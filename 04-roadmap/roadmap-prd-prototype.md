@@ -18,5 +18,6 @@
 - **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** B1 One-Click Compliance Checklist, scoped to pre-fill from data RouteLogic already holds, with coordinators confirming or correcting each value. If capacity allows, B5 Step Progress Indicator, because it costs days and sits in the same workflow. Nothing else competes for the 4 weeks.
 - **What I cut, and the “no” I’m protecting the scope from:** Cut: B8 Fleet Analytics Manager View, B4 Mobile-First Dashboard, B6 Driver Alert Notifications and B7 Contextual AI ETA Display. The "no" I'm protecting is to anything that doesn't move compliance completion in this pilot, including the Sales request for a manager dashboard and my own attachment to the route-change problem from Module 2.
 - **Prototype/roadmap screenshot link (paste into your deliverables):** https://product-school-prototype.lovable.app
-- <img width="2560" height="2752" alt="roadmap-final" src="https://github.com/user-attachments/assets/c72857c6-91f0-4a72-8f50-da1c3413bff2" />
+
+![Now / Next / Later roadmap](https://github.com/user-attachments/assets/c72857c6-91f0-4a72-8f50-da1c3413bff2)
 
