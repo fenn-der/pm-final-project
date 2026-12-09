@@ -8,7 +8,7 @@
 | Expected outcome | More coordinators complete their daily compliance logging inside RouteLogic instead of dropping out after route assignment. B1 only reaches the 71% who assign routes, so the 12-point target is demanding. Secondary metric: median time to complete the check. |
 | Primary success metric | Daily compliance completion: the share of all coordinators who log compliance each day. |
 | Baseline rate | 48% (71% assign routes, 48% log compliance). |
-| Guardrail metric | Fail-mark rate per arm: the share of vehicles marked Fail on tyres, lights or damage. |
+| Guardrail metric | Fail-mark rate per arm: the share of vehicles marked Fail on tyres, lights or damage. This replaces manager CSAT from Module 3 during the test, because managers see both arms and CSAT can't be split between them. Manager CSAT at 3.9 or above stays the guardrail once B1 rolls out. |
 | Guardrail boundary | The variant's fail-mark rate stays at least half of the control's. A sharper drop suggests coordinators are passing vehicles without checking them, and we investigate. |
 | Second guardrail | Same-day re-inspection of 5 vehicles marked Pass per arm each week, by someone who doesn't know which arm they came from. Any vehicle found failing a check it passed triggers an investigation. |
 | Minimum Detectable Effect | 12 percentage points more than the control group (48% to 60%). |
