@@ -1,25 +1,34 @@
-# Experimentation Plan
+# A/B Experiment Brief, RouteLogic (B2B)
 
-> **Module 5 · ★ Deliverable 5.** Repo file `05-experimentation/experimentation-plan.md` — part of your submission.
-> Do the lab in the **Module 5 · Exercise Guide** (linked from the Module 5 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Experimentation Plan** slide of your Module 6 final deck.
-
-## Overview
-
-_A high-level validation strategy to test your hypothesis before full-scale development._
-
-_____
-
-## What you're testing
-
-| Element | Detail |
+## Parameters
+| Parameter | Decision |
 |---|---|
-| Hypothesis under test | _____ |
-| Experiment design (A/B, etc.) | _____ |
-| Primary metric | _____ |
-| Guardrail metric | _____ |
-| Decision rule (ship / kill / pivot) | _____ |
+| Feature under test | B1 One-Click Compliance Checklist: shows only vehicles on today's routes, pre-fills record items from vehicle and driver records, keeps tyres, lights and damage blank for a one-tap pass or fail, and lets coordinators confirm all ready vehicles together. |
+| Persona | Frontline fleet coordinator who runs the daily dispatch workflow: assigning routes, logging compliance checks, handing over the shift and filing the daily report. |
+| Expected outcome | More coordinators complete their daily compliance logging inside RouteLogic instead of dropping out after route assignment. B1 only reaches the 71% who assign routes, so the 12-point target is demanding. Secondary metric: median time to complete the check. |
+| Primary success metric | Daily compliance completion: the share of all coordinators who log compliance each day. |
+| Baseline rate | 48% (71% assign routes, 48% log compliance). |
+| Guardrail metric | Fail-mark rate per arm: the share of vehicles marked Fail on tyres, lights or damage. |
+| Guardrail boundary | The variant's fail-mark rate stays at least half of the control's. A sharper drop suggests coordinators are passing vehicles without checking them, and we investigate. |
+| Second guardrail | Same-day re-inspection of 5 vehicles marked Pass per arm each week, by someone who doesn't know which arm they came from. Any vehicle found failing a check it passed triggers an investigation. |
+| Minimum Detectable Effect | 12 percentage points more than the control group (48% to 60%). |
+| Sample size per arm | About 270 coordinator-days (80% power, p < 0.05). Days from the same coordinator aren't independent, so that is roughly 14 coordinators per arm before adjusting for clustering, and several times more after it. Three accounts are unlikely to provide that, so the pilot gives a directional result. A conclusive test needs more accounts. |
+| Traffic split | 50/50, randomised by coordinator within each account. |
+| Test duration | A fixed 4 weeks with no early look at results. Week 1 is reported separately because of novelty effects. |
+| Significance threshold | p < 0.05 |
 
-## Findings & decision _(after running it)_
+## Control vs. Variant
+- **Control (A):** Today's compliance checklist. Coordinators find each vehicle themselves and enter every value by hand. It takes 14.6 minutes against a 3-minute benchmark, only 48% complete it, and coordinators rate it 2.2 out of 5.
+- **Variant (B):** The B1 checklist as specified in the PRD: only vehicles on today's routes; registration, inspection due date and licence validity pre-filled with their source; tyres, lights and damage blank with one-tap pass or fail; expired or missing records flagged and excluded from bulk confirm; "Confirm all ready vehicles" for vehicles with no record problems and every check passed; submission to the existing compliance log in its current format.
+- **Held constant (isolation check):** The rest of the app, route assignment and the optimizer, the checklist's items, shift handoff, the daily report, the compliance log format and manager reporting. B5 Step Progress Indicator is held back until the test ends. Both arms get the same support from the CS lead. Variant coordinators also get a short introduction to the new checklist, which counts as part of the treatment. We log how often bulk confirm is used and the time spent per vehicle, so we can see which part of B1 drives the result.
 
-_____
+## Hypothesis
+> I believe that the B1 One-Click Compliance Checklist for frontline fleet coordinators will result in more coordinators completing their daily compliance logging inside RouteLogic, as measured by a 12-percentage-point lift in daily compliance completion over the control group within 4 weeks. We will protect the variant's fail-mark rate throughout the test.
+
+## Shipping criteria
+> We will **ship** if daily compliance completion rises at least 12 percentage points more than in the control group at p < 0.05, and the variant's fail-mark rate stays at least half of the control's after 4 weeks.
+> We will **ship without bulk confirm and retest** if completion improves but the fail-mark rate breaks its boundary or the re-inspection finds vehicles passed without being checked.
+> We will **iterate** if the lift is positive but below 12 points, using median time to complete to decide what to change.
+> We will **investigate** if results differ sharply between the 3 accounts.
+> We will **kill** if completion shows no lift or falls.
+> The read date is fixed at the end of week 4, with no results reviewed before then.
