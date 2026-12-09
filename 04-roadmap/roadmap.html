@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --concrete: #DCDDD8;
+    --slab: #F7F7F4;
+    --ink: #1A1C1B;
+    --muted: #5A5F5C;
+    --sign: #00663F;
+    --sign-ink: #FFFFFF;
+    --sign-edge: #FFFFFF;
+    --quick: #00663F;
+    --major: #1B4E9B;
+    --fill: #C98A00;
+    --sink: #C2271D;
+    --focus: #1B4E9B;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --concrete: #1C1F1E;
+      --slab: #2A2E2C;
+      --ink: #ECEDE8;
+      --muted: #A7ADA9;
+      --sign: #0A7A4C;
+      --sign-ink: #FFFFFF;
+      --sign-edge: #DCE3DF;
+      --quick: #4FC08D;
+      --major: #7EA6E6;
+      --fill: #E8B23C;
+      --sink: #EF6A5F;
+      --focus: #7EA6E6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--concrete);
+    color: var(--ink);
+    font-family: "Overpass", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 64px; }
+
+  header { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: end; margin-bottom: 36px; }
+  header h1 { margin: 0; font-weight: 800; font-size: 2.9rem; line-height: 1; letter-spacing: -0.02em; }
+  header p { margin: 10px 0 0; color: var(--muted); }
+  dl.anchors { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 0.95rem; }
+  dl.anchors dt { font-weight: 800; }
+  dl.anchors dd { margin: 0; color: var(--muted); }
+
+  /* Gantry: the one loud element. Lane headers are overhead highway signs. */
+  .gantry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .lane-sign {
+    background: var(--sign);
+    color: var(--sign-ink);
+    border: 3px solid var(--sign);
+    outline: 2px solid var(--sign-edge);
+    outline-offset: -8px;
+    padding: 18px 20px 16px;
+    position: relative;
+  }
+  .lane-sign h2 { margin: 0; font-weight: 800; font-size: 2.2rem; line-height: 1; }
+  .lane-sign p { margin: 6px 0 0; font-size: 0.95rem; opacity: 0.92; }
+  .lane-sign svg { position: absolute; right: 20px; top: 18px; width: 30px; height: 30px; }
+  .post { height: 18px; width: 10px; background: var(--muted); margin: 0 auto; opacity: 0.5; }
+  .lane-body { padding-top: 0; }
+
+  .item {
+    background: var(--slab);
+    border-left: 8px solid var(--c);
+    margin-bottom: 10px;
+  }
+  .item > summary { list-style: none; cursor: pointer; padding: 14px 16px 14px 14px; }
+  .item > summary::-webkit-details-marker { display: none; }
+  .item h3 { margin: 0; font-size: 1.08rem; font-weight: 800; line-height: 1.25; }
+  .item .id { font-weight: 400; color: var(--muted); }
+  .item .q { display: block; margin-top: 4px; font-size: 0.85rem; font-weight: 600; color: var(--c); }
+  .item .why { margin: 8px 0 0; font-size: 0.95rem; color: var(--muted); }
+  .item .opt { margin-top: 8px; display: inline-block; font-size: 0.85rem; font-weight: 800; border: 2px solid var(--ink); padding: 0 6px; }
+  .item .meta { display: flex; gap: 22px; flex-wrap: wrap; padding: 0 16px 14px 14px; font-size: 0.9rem; }
+  .item .meta b { font-weight: 800; }
+  .quick { --c: var(--quick); }
+  .major { --c: var(--major); }
+  .fill  { --c: var(--fill); }
+  .sink  { --c: var(--sink); }
+  .empty { padding: 14px; color: var(--muted); border: 2px dashed var(--muted); font-size: 0.95rem; }
+  .hidden { display: none; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 28px 0 0; font-size: 0.92rem; }
+  .legend button {
+    font: inherit; font-weight: 600; color: var(--ink);
+    background: none; border: 0; padding: 2px 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .legend button::before { content: ""; width: 14px; height: 14px; background: var(--c); }
+  .legend button[aria-pressed="false"] { opacity: 0.4; }
+  .legend span { color: var(--muted); }
+
+  .closed { margin-top: 40px; }
+  .closed-toggle {
+    font: inherit; font-weight: 800; font-size: 1.05rem; color: var(--ink);
+    background: none; border: 0; padding: 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .closed-toggle::before {
+    content: ""; width: 44px; height: 16px;
+    background: repeating-linear-gradient(-45deg, var(--sink) 0 8px, var(--slab) 8px 16px);
+    border: 2px solid var(--sink);
+  }
+  .closed p { margin: 6px 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .closed-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 18px; }
+  .closed-list h3 { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--sink); }
+
+  button:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    header { grid-template-columns: 1fr; gap: 18px; }
+    header h1 { font-size: 2.2rem; }
+    .gantry, .closed-list { grid-template-columns: 1fr; }
+    .lane + .lane { margin-top: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>RouteLogic Velocity roadmap</h1>
+      <p>2 engineers, 1 designer and 1 CS lead</p>
+    </div>
+    <dl class="anchors">
+      <dt>Persona</dt><dd>Frontline fleet coordinator running the daily dispatch workflow</dd>
+      <dt>Metric</dt><dd>Daily compliance completion from 48% to 60% over a 4-week pilot at 3 accounts</dd>
+      <dt>Guardrail</dt><dd>Manager CSAT for compliance stays at 3.9 or above</dd>
+    </dl>
+  </header>
+
+  <main class="gantry">
+    <section class="lane" aria-labelledby="now-h">
+      <div class="lane-sign"><h2 id="now-h">Now</h2><p>Pilot, 4 weeks at 3 accounts</p>
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v20M6 15l9 9 9-9" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></div>
+      <div class="post" aria-hidden="true"></div>
+      <div class="lane-body" id="lane-now"></div>
+    </section>
+    <section class="lane" aria-labelledby="next-h">
+      <div class="lane-sign"><h2 id="next-h">Next</h2><p>General release, weeks 5 to 8</p>
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v20M6 15l9 9 9-9" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></div>
+      <div class="post" aria-hidden="true"></div>
+      <div class="lane-body" id="lane-next"></div>
+    </section>
+    <section class="lane" aria-labelledby="later-h">
+      <div class="lane-sign"><h2 id="later-h">Later</h2><p>Backlog</p>
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v20M6 15l9 9 9-9" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></div>
+      <div class="post" aria-hidden="true"></div>
+      <div class="lane-body" id="lane-later"></div>
+    </section>
+  </main>
+
+  <div class="legend" role="group" aria-label="Show features by quadrant">
+    <span>Show:</span>
+    <button class="quick" data-q="quick" aria-pressed="true">Quick Win</button>
+    <button class="major" data-q="major" aria-pressed="true">Major Project</button>
+    <button class="fill" data-q="fill" aria-pressed="true">Fill-In</button>
+    <button class="sink" data-q="sink" aria-pressed="true">Time Sinker</button>
+  </div>
+
+  <section class="closed" aria-label="Cut list">
+    <button class="closed-toggle" aria-expanded="false" aria-controls="lane-cut">Cut list (4)</button>
+    <p>Not in this pilot. None of these move compliance completion.</p>
+    <div id="lane-cut" class="closed-list" hidden></div>
+  </section>
+</div>
+
+<script>
+  const Q = { quick: "Quick Win", major: "Major Project", fill: "Fill-In", sink: "Time Sinker" };
+  const features = [
+    { id: "B1", name: "One-Click Compliance Checklist", lane: "now", q: "quick", v: 5, e: 2, origin: "M3 data",
+      why: "Attacks the 14.6-min compliance step; scoped to data RouteLogic already holds." },
+    { id: "B5", name: "Step Progress Indicator", lane: "now", q: "fill", v: 2, e: 1, origin: "M3 funnel", optional: true,
+      why: "Optional add-on: costs days, same workflow, only if B1 leaves capacity." },
+    { id: "B2", name: "Smart Daily Report Auto-Fill", lane: "later", q: "sink", v: 2, e: 4, origin: "M3 data",
+      why: "Only 18% file the report, but it's after compliance; rescore after the pilot." },
+    { id: "B3", name: "Shift Handoff Wizard", lane: "later", q: "sink", v: 2, e: 3, origin: "M2 UXR",
+      why: "Handoff drop-off (31%) is real but after compliance; rescore after the pilot." },
+    { id: "B9", name: "Compliance Audit Trail Export", lane: "later", q: "fill", v: 2, e: 2, origin: "Legal / CS",
+      why: "Legal/CS request with no research behind it; revisit if the pilot audit shows gaps in the records." },
+    { id: "B10", name: "In-App Coordinator Training", lane: "later", q: "fill", v: 2, e: 2, origin: "CS",
+      why: "CS lead covers onboarding by hand during the pilot." },
+    { id: "B4", name: "Mobile-First Coordinator Dashboard", lane: "cut", q: "sink", v: 3, e: 5, origin: "M2 journey map",
+      why: "Cross-workflow rebuild, won't fit 4 weeks, no evidence coordinators work on mobile." },
+    { id: "B6", name: "Driver Alert Notifications", lane: "cut", q: "sink", v: 1, e: 3, origin: "M2 interview",
+      why: "Doesn't move compliance completion; route lag was my M2 focus, not this pilot's." },
+    { id: "B7", name: "Contextual AI ETA Display", lane: "cut", q: "fill", v: 1, e: 2, origin: "M3 adoption",
+      why: "Optimises another feature's adoption, no link to compliance." },
+    { id: "B8", name: "Fleet Analytics Manager View", lane: "cut", q: "sink", v: 1, e: 4, origin: "Sales / manager",
+      why: "Sales request for managers; displaces the persona." }
+  ];
+
+  function item(f) {
+    const d = document.createElement("details");
+    d.className = "item " + f.q;
+    d.dataset.q = f.q;
+    d.innerHTML =
+      '<summary><h3><span class="id">' + f.id + '</span> ' + f.name + '</h3>' +
+      '<span class="q">' + Q[f.q] + '</span>' +
+      '<p class="why">' + f.why + '</p>' +
+      (f.optional ? '<span class="opt">Optional</span>' : '') +
+      '</summary>' +
+      '<div class="meta"><span><b>Value</b> ' + f.v + ' of 5</span><span><b>Effort</b> ' + f.e + ' of 5</span><span><b>Origin</b> ' + f.origin + '</span></div>';
+    return d;
+  }
+
+  features.forEach(f => document.getElementById("lane-" + f.lane).appendChild(item(f)));
+
+  ["now", "next", "later"].forEach(l => {
+    const el = document.getElementById("lane-" + l);
+    if (!el.children.length) {
+      const p = document.createElement("p");
+      p.className = "empty";
+      p.textContent = "Nothing planned until the pilot result is in.";
+      el.appendChild(p);
+    }
+  });
+
+  document.querySelectorAll(".legend button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(on));
+      document.querySelectorAll('.item[data-q="' + btn.dataset.q + '"]')
+        .forEach(c => c.classList.toggle("hidden", !on));
+    });
+  });
+
+  const toggle = document.querySelector(".closed-toggle");
+  const cut = document.getElementById("lane-cut");
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    cut.hidden = !open;
+  });
+</script>
+</body>
+</html>
