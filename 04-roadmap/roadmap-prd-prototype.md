@@ -19,5 +19,12 @@
 - **What I cut, and the “no” I’m protecting the scope from:** Cut: B8 Fleet Analytics Manager View, B4 Mobile-First Dashboard, B6 Driver Alert Notifications and B7 Contextual AI ETA Display. The "no" I'm protecting is to anything that doesn't move compliance completion in this pilot, including the Sales request for a manager dashboard and my own attachment to the route-change problem from Module 2.
 - **Prototype/roadmap screenshot link (paste into your deliverables):** https://product-school-prototype.lovable.app
 
-![Now / Next / Later roadmap](https://github.com/user-attachments/assets/c72857c6-91f0-4a72-8f50-da1c3413bff2)
+- **Roadmap screenshot:** https://github.com/user-attachments/assets/c72857c6-91f0-4a72-8f50-da1c3413bff2 (interactive version: [roadmap.html](roadmap.html))
+
+## PRD highlights
+Full PRD: [prd.md](prd.md). Lab 2 answers: [prd-and-prototype.md](prd-and-prototype.md).
+- **Must-haves:** only vehicles on today's routes; record items pre-filled from vehicle and driver records with their source; tyres, lights and damage start blank with one-tap pass or fail; flagged records can't be bulk-confirmed; submission writes to the existing compliance log.
+- **Key decision:** "one-click" never means guessing. Observations are never carried over, and a missing record stays empty.
+- **What the prototype revealed:** confirming six vehicles one by one was slow, so I added "Confirm all ready vehicles", limited to vehicles whose checks were already marked Pass.
+- **Clickable prototype:** https://product-school-prototype.lovable.app
 

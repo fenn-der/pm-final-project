@@ -22,13 +22,16 @@
 - **Variant (B):** The B1 checklist as specified in the PRD: only vehicles on today's routes; registration, inspection due date and licence validity pre-filled with their source; tyres, lights and damage blank with one-tap pass or fail; expired or missing records flagged and excluded from bulk confirm; "Confirm all ready vehicles" for vehicles with no record problems and every check passed; submission to the existing compliance log in its current format.
 - **Held constant (isolation check):** The rest of the app, route assignment and the optimizer, the checklist's items, shift handoff, the daily report, the compliance log format and manager reporting. B5 Step Progress Indicator is held back until the test ends. Both arms get the same support from the CS lead. Variant coordinators also get a short introduction to the new checklist, which counts as part of the treatment. We log how often bulk confirm is used and the time spent per vehicle, so we can see which part of B1 drives the result.
 
+## Before the pilot
+The CS lead and I observe 5 to 6 coordinators at our largest account doing their compliance check and time where the 14.6 minutes go. If most of it is physical checks rather than finding vehicles and entering data, B1 is the wrong fix and we stop before building. The largest account is one of the 3 pilot accounts.
+
 ## Hypothesis
-> I believe that the B1 One-Click Compliance Checklist for frontline fleet coordinators will result in more coordinators completing their daily compliance logging inside RouteLogic, as measured by a 12-percentage-point lift in daily compliance completion over the control group within 4 weeks. We will protect the variant's fail-mark rate throughout the test.
+I believe that the B1 One-Click Compliance Checklist for frontline fleet coordinators will result in more coordinators completing their daily compliance logging inside RouteLogic, as measured by a 12-percentage-point lift in daily compliance completion over the control group within 4 weeks. We will protect the variant's fail-mark rate throughout the test.
 
 ## Shipping criteria
-> We will **ship** if daily compliance completion rises at least 12 percentage points more than in the control group at p < 0.05, and the variant's fail-mark rate stays at least half of the control's after 4 weeks.
-> We will **ship without bulk confirm and retest** if completion improves but the fail-mark rate breaks its boundary or the re-inspection finds vehicles passed without being checked.
-> We will **iterate** if the lift is positive but below 12 points, using median time to complete to decide what to change.
-> We will **investigate** if results differ sharply between the 3 accounts.
-> We will **kill** if completion shows no lift or falls.
-> The read date is fixed at the end of week 4, with no results reviewed before then.
+- **Ship** if completion rises at least 12 points more than in the control group at p < 0.05, and the variant's fail-mark rate stays at least half of the control's after 4 weeks.
+- **Ship without bulk confirm and retest** if completion improves but the fail-mark rate breaks its boundary or the re-inspection finds vehicles passed without being checked.
+- **Iterate** if the lift is positive but below 12 points, using median time to decide what to change.
+- **Investigate** if results differ sharply between the 3 accounts.
+- **Kill** if completion shows no lift or falls.
+- The read date is fixed at the end of week 4, with no results reviewed before then.
